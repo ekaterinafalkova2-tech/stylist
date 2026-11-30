@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подобрать образ · Екатерина, стилист-визажист</title>
+<meta name="description" content="Ответьте на 5 вопросов и узнайте, какая услуга вам подойдёт, сколько она стоит и сколько длится">
+<meta property="og:title" content="Подобрать образ за минуту">
+<meta property="og:description" content="5 вопросов: услуга, цена и время под ваши волосы. Екатерина, стилист-визажист, Москва">
+<meta property="og:image" content="img/ekaterina.jpg">
+<link rel="icon" href="img/ekaterina.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1; --card:#fffdfa; --ink:#2a211c; --soft:#6f625a; --line:#eadfd5;
+  --brown:#5e3b2c; --rose:#b8786b; --rose-soft:#f3e4de;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--brown);text-decoration:none}
+.back{font-size:14px;color:var(--soft);text-decoration:none}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--brown)}
+h1{font-size:clamp(38px,8vw,52px);margin:36px 0 10px}
+.lead{color:var(--soft);margin-bottom:28px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:600}
+
+/* шаги */
+.progress{display:flex;gap:6px;margin-bottom:22px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.progress i.on{background:var(--rose)}
+.q{display:none}
+.q.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.q h2{font-size:30px;margin:6px 0 16px}
+.q .hint{color:var(--soft);font-size:14px;margin:-8px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+  border-radius:16px;padding:15px 16px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--rose)}
+.opt.sel{border-color:var(--brown);background:var(--rose-soft)}
+.opt b{font-weight:600}
+.opt small{display:block;color:var(--soft);font-size:13.5px}
+.opt .ic{font-size:22px;width:28px;text-align:center;flex:none}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brown);color:#fff;text-decoration:none;border:0;
+  font:600 16px var(--sans);padding:15px 24px;border-radius:999px;cursor:pointer}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.link{background:none;border:0;font:inherit;color:var(--soft);cursor:pointer;text-decoration:underline}
+
+/* результат */
+#result{display:none}
+#result.on{display:block;animation:in .3s ease}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:14px}
+.card h3{font-family:var(--serif);font-size:26px;color:var(--brown);font-weight:600;margin-bottom:10px}
+.svc{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.svc:first-of-type{border-top:0}
+.svc small{display:block;color:var(--soft);font-size:13px}
+.svc .p{white-space:nowrap;font-weight:600}
+.total{display:flex;justify-content:space-between;margin-top:8px;padding-top:12px;border-top:2px solid var(--brown);font-weight:700}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+.tips{list-style:none;display:grid;gap:10px}
+.tips li{padding-left:22px;position:relative}
+.tips li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.msg{background:var(--rose-soft);border-radius:14px;padding:14px;font-size:15px;white-space:pre-line;margin:10px 0 12px}
+.actions{display:grid;gap:10px}
+.ok{color:#3f7a4f;font-size:14px;min-height:20px}
+footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Екатерина</a>
+  <a class="back" href="index.html">← на сайт</a>
+</div></header>
+
+<main class="wrap">
+  <div class="kicker">Подбор образа</div>
+  <h1>Что подойдёт именно вам</h1>
+  <p class="lead">Ответьте на 5 вопросов. В конце увидите, какая услуга вам подойдёт, сколько стоит и сколько длится. Это ориентир: точную цену и план я называю до начала работы</p>
+
+  <div id="quiz">
+    <div class="progress" id="progress"></div>
+
+    <section class="q" data-key="goal">
+      <h2>Что хотите сделать?</h2>
+      <div class="opts">
+        <button class="opt" data-v="roots"><span class="ic">🌱</span><span><b>Освежить цвет, закрасить отросшие корни</b><small>цвет нравится, корни отросли</small></span></button>
+        <button class="opt" data-v="change"><span class="ic">🎨</span><span><b>Сменить цвет</b><small>хочу другой оттенок</small></span></button>
+        <button class="opt" data-v="fix"><span class="ic">🛠️</span><span><b>Убрать рыжину или исправить неудачное окрашивание</b><small>цвет ушёл не туда, пятна, корни и длина разные</small></span></button>
+        <button class="opt" data-v="light"><span class="ic">✨</span><span><b>Светлее: пряди, блики</b><small>мелирование, тонирование</small></span></button>
+        <button class="opt" data-v="cut"><span class="ic">✂️</span><span><b>Стрижка, новая форма</b><small>подровнять или сменить стрижку</small></span></button>
+        <button class="opt" data-v="event"><span class="ic">🥂</span><span><b>Образ на событие</b><small>макияж и причёска</small></span></button>
+      </div>
+    </section>
+
+    <section class="q" data-key="len">
+      <h2>Какая у вас длина волос?</h2>
+      <div class="opts">
+        <button class="opt" data-v="0"><span class="ic">💇‍♀️</span><span><b>Короткие</b><small>до подбородка</small></span></button>
+        <button class="opt" data-v="1"><span class="ic">💁‍♀️</span><span><b>Средние</b><small>до плеч и чуть ниже</small></span></button>
+        <button class="opt" data-v="2"><span class="ic">👩‍🦰</span><span><b>Длинные</b><small>ниже лопаток</small></span></button>
+      </div>
+    </section>
+
+    <section class="q" data-key="tone" data-only="roots change fix light">
+      <h2>Какой оттенок хотите?</h2>
+      <p class="hint">Не обязательно знать номер краски, достаточно направления</p>
+      <div class="opts">
+        <button class="opt" data-v="warm"><span class="ic">🍯</span><span><b>Теплее</b><small>золотистый, карамельный, медный</small></span></button>
+        <button class="opt" data-v="cold"><span class="ic">❄️</span><span><b>Холоднее, без рыжины</b><small>пепельный, бежевый</small></span></button>
+        <button class="opt" data-v="natural"><span class="ic">🌿</span><span><b>Как мой натуральный</b><small>чтобы выглядело естественно</small></span></button>
+        <button class="opt" data-v="help"><span class="ic">🤔</span><span><b>Не знаю, подскажите</b><small>подберём вместе</small></span></button>
+      </div>
+    </section>
+
+    <section class="q" data-key="style" data-only="cut">
+      <h2>Как вы укладываете волосы дома?</h2>
+      <div class="opts">
+        <button class="opt" data-v="none"><span class="ic">🌬️</span><span><b>Не укладываю, сушу как есть</b></span></button>
+        <button class="opt" data-v="daily"><span class="ic">💨</span><span><b>Укладываю феном почти каждый день</b></span></button>
+        <button class="opt" data-v="rare"><span class="ic">🎀</span><span><b>Только по особым случаям</b></span></button>
+      </div>
+    </section>
+
+    <section class="q" data-key="look" data-only="event">
+      <h2>Какой образ нужен?</h2>
+      <div class="opts">
+        <button class="opt" data-v="light"><span class="ic">☀️</span><span><b>Лёгкий, дневной</b><small>дневной макияж и укладка</small></span></button>
+        <button class="opt" data-v="curls"><span class="ic">🌙</span><span><b>Вечер с локонами</b><small>вечерний макияж и укладка</small></span></button>
+        <button class="opt" data-v="evening"><span class="ic">👑</span><span><b>Вечерний образ</b><small>вечерний макияж и вечерняя причёска</small></span></button>
+      </div>
+    </section>
+
+    <section class="q" data-key="extra" data-multi data-only="roots change fix light cut">
+      <h2>Добавить что-то ещё?</h2>
+      <p class="hint">Можно выбрать несколько или пропустить</p>
+      <div class="opts">
+        <button class="opt" data-v="cut" data-hide="cut"><span class="ic">✂️</span><span><b>Стрижку</b><small>освежить форму в тот же визит</small></span></button>
+        <button class="opt" data-v="mask"><span class="ic">💧</span><span><b>Маску для волос</b><small>уход в тот же визит</small></span></button>
+        <button class="opt" data-v="botox"><span class="ic">🌸</span><span><b>Холодный ботокс</b><small>волосы сухие, ломкие</small></span></button>
+      </div>
+    </section>
+
+    <section class="q" data-key="place">
+      <h2>Где удобнее?</h2>
+      <div class="opts">
+        <button class="opt" data-v="home"><span class="ic">🏡</span><span><b>Приду к вам</b><small>Москва, рядом с метро Бульвар Рокоссовского</small></span></button>
+        <button class="opt" data-v="mkad"><span class="ic">🚗</span><span><b>Выезд ко мне, в пределах МКАД</b><small>+1 000 ₽</small></span></button>
+        <button class="opt" data-v="obl"><span class="ic">🛣️</span><span><b>Выезд ко мне, область до 15 км</b><small>+1 500 ₽</small></span></button>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button class="link" id="prev">← назад</button>
+      <button class="btn" id="next" disabled>Дальше</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="card">
+      <h3 id="r-title"></h3>
+      <div id="r-list"></div>
+      <div class="total"><span>Ориентир</span><span id="r-total"></span></div>
+      <p class="note" id="r-note"></p>
+    </div>
+    <div class="card">
+      <h3>Совет мастера</h3>
+      <ul class="tips" id="r-tips"></ul>
+    </div>
+    <div class="card">
+      <h3>Записаться</h3>
+      <p class="note" style="margin:0">Скопируйте сообщение и отправьте его боту, так я сразу пойму, что вам нужно</p>
+      <div class="msg" id="r-msg"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="copy">Скопировать сообщение</button>
+        <a class="btn" href="https://t.me/Ekaterina_stylist_vizagiste_bot" id="go">Открыть бота и записаться</a>
+        <div class="ok" id="ok"></div>
+        <button class="link" id="again">Пройти заново</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Екатерина · стилист-визажист · Москва · косметика Estel</footer>
+
+<script>
+// Цены - прайс №3 (products/prais-ekaterina-3.html), время - слова Екатерины 27.11.2026 (memory/feedback_vremya-uslug.md)
+const LEN = ["короткие", "средние", "длинные"];
+const P = {
+  color:   [[3500,3500],[5500,5500],[9000,9000]],
+  roots:   [[2500,3500],[2500,3500],[2500,3500]],
+  melir:   [[3000,10000],[3000,10000],[3000,10000]],
+  toning:  [[2500,7500],[2500,7500],[2500,7500]],
+  wash:    [[2000,7000],[2000,7000],[2000,7000]],
+  cut:     [[2500,2500],[3000,3000],[3500,3500]],
+  mask:    [[1000,1000],[1500,1500],[2000,2000]],
+  botox:   [[2500,2500],[3500,4500],[4500,5500]],
+  comboCF: [[5500,5500],[7500,8000],[11000,12000]],
+  comboM:  [[6000,6000],[7000,8500],[11000,13500]],
+  comboB:  [[7000,7000],[8000,10000],[14000,15000]],
+  cutM:    [[2500,2500],[3500,3500],[4500,4500]],
+  cutB:    [[3500,3500],[5000,5000],[6000,6000]],
+};
+const LOOK = {light:["Лёгкий образ","дневной макияж и укладка",4500,"1,5-2 часа"],
+              curls:["Вечер с локонами","вечерний макияж и укладка",6000,"1,5-2 часа"],
+              evening:["Вечерний образ","вечерний макияж и вечерняя причёска",7000,"1,5-2,5 часа"]};
+const A = {};
+const steps = [...document.querySelectorAll(".q")];
+let cur = 0;
+
+function visible(){ return steps.filter(s => !s.dataset.only || (A.goal && s.dataset.only.split(" ").includes(A.goal))); }
+function show(){
+  const vs = visible(), s = vs[cur];
+  steps.forEach(x => x.classList.toggle("on", x === s));
+  document.getElementById("progress").innerHTML = vs.map((_, i) => `<i class="${i <= cur ? "on" : ""}"></i>`).join("");
+  s.querySelectorAll("[data-hide]").forEach(b => b.style.display = (b.dataset.hide === A.goal) ? "none" : "");
+  const k = s.dataset.key;
+  document.getElementById("next").disabled = !("multi" in s.dataset) && A[k] === undefined;
+  document.getElementById("next").textContent = cur === vs.length - 1 ? "Показать мой образ" : ("multi" in s.dataset && !(A.extra||[]).length ? "Пропустить" : "Дальше");
+  document.getElementById("prev").style.visibility = cur ? "visible" : "hidden";
+}
+steps.forEach(s => s.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+  const k = s.dataset.key, v = b.dataset.v;
+  if ("multi" in s.dataset) {
+    A[k] = A[k] || [];
+    A[k] = A[k].includes(v) ? A[k].filter(x => x !== v) : [...A[k], v];
+    if (v === "mask" && A[k].includes("botox")) A[k] = A[k].filter(x => x !== "botox");
+    if (v === "botox" && A[k].includes("mask")) A[k] = A[k].filter(x => x !== "mask");
+    s.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", A[k].includes(o.dataset.v)));
+    show();
+  } else {
+    A[k] = v;
+    s.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o === b));
+    setTimeout(next, 180);
+  }
+})));
+function next(){ const vs = visible(); if (cur < vs.length - 1) { cur++; show(); } else result(); }
+document.getElementById("next").onclick = next;
+document.getElementById("prev").onclick = () => { if (cur) { cur--; show(); } };
+
+const fmt = n => n.toLocaleString("ru-RU").replace(/ /g, " ");
+const rng = ([a, b]) => a === b ? fmt(a) + " ₽" : fmt(a) + "–" + fmt(b) + " ₽";
+
+function result(){
+  const L = +A.len, ex = A.extra || [], items = [], tips = [];
+  let title = "", time = "", ask = "";
+  const add = (name, sub, pr) => items.push([name, sub, pr]);
+  const cut = ex.includes("cut"), mask = ex.includes("mask"), botox = ex.includes("botox");
+
+  if (A.goal === "event") {
+    const [n, s, p, t] = LOOK[A.look];
+    title = n; add(n, s, [p, p]); time = t; ask = n.toLowerCase();
+    tips.push("Напишите, на какое событие собираетесь: подберу образ под него");
+    tips.push("Если причёска сложная, на длинные волосы может понадобиться больше времени: макияж 1-1,5 часа, причёска 30-60 минут");
+  } else if (A.goal === "cut") {
+    title = "Женская стрижка";
+    if (botox) { add("Уход и стрижка с ботоксом", "холодный ботокс, стрижка", P.cutB[L]); time = "1-4 часа"; }
+    else if (mask) { add("Уход и стрижка с маской", "маска, стрижка", P.cutM[L]); time = "1 час"; }
+    else { add("Женская стрижка", "сушка по форме входит", P.cut[L]); time = "40-50 минут"; }
+    ask = "стрижка";
+    if (A.style === "none") tips.push("Вы не укладываете волосы, поэтому подберу форму, которая держится без фена. В салоне стрижку укладывают, а дома важно, как она ляжет сама");
+    if (A.style === "daily") tips.push("Скажите, сколько времени готовы тратить на укладку утром: подберу форму под ваше утро");
+    if (A.style === "rare") tips.push("Расскажите, как носите волосы в обычные дни: стрижка должна смотреться и без праздничной укладки");
+    tips.push("Длину покажите рукой: до подбородка, до плеча, до ключицы. «Немного подровнять» каждый понимает по-своему");
+  } else {
+    // цвет
+    if (A.goal === "roots") {
+      title = "Окрашивание корней"; ask = "окрашивание корней";
+      add("Окрашивание корней", "материалы Estel в цене", P.roots[L]); time = "30 минут - 1 час";
+      tips.push("Обычно цвет сначала наносят на корни, а если нужно освежить длину, остатки краски наношу на влажные концы в конце");
+    }
+    if (A.goal === "change") {
+      title = "Окрашивание"; ask = "окрашивание";
+      if (cut && botox) { add("Полный уход с ботоксом", "холодный ботокс, окрашивание, стрижка", P.comboB[L]); time = "1,5-4 часа"; }
+      else if (cut && mask) { add("Полный уход с маской", "маска, окрашивание, стрижка", P.comboM[L]); time = "1,5-4 часа"; }
+      else if (cut) { add("Комбо «Цвет и форма»", "окрашивание и стрижка, выгоднее, чем по отдельности", P.comboCF[L]); time = "1,5-4 часа"; }
+      else { add("Окрашивание", "материалы Estel в цене", P.color[L]); time = "1,5-3 часа"; }
+      tips.push("Пришлите в бот фото, как сейчас и как хотите. Консультация по фото бесплатная");
+    }
+    if (A.goal === "fix") {
+      title = "Исправление цвета"; ask = "исправить цвет";
+      add("Смывка цвета", "если нужно убрать старый цвет", P.wash[L]);
+      add("Тонирование", "нужный оттенок после смывки", P.toning[L]); time = "от 1,5 часа";
+      tips.push("Из практики: клиентка красилась сама, волосы ушли в медь. Сделали смывку, осветлили длину и нанесли нужный тон: сначала на корни, потом по длине");
+      tips.push("Точный план зависит от того, чем вы красились раньше. Пришлите фото в бот и расскажите, когда и какой краской красились");
+    }
+    if (A.goal === "light") {
+      title = "Мелирование и тонирование"; ask = "мелирование";
+      add("Мелирование", "пряди в фольге", P.melir[L]);
+      add("Тонирование", "мягкий оттенок прядям", P.toning[L]); time = "2-3,5 часа";
+      tips.push("Из практики: можно сделать нечастое мелирование россыпью и потом тонирование, тогда отрастание мягче");
+    }
+    if (A.goal !== "change") {
+      if (cut) add("Женская стрижка", "в тот же визит", P.cut[L]);
+      if (botox) add("Холодный ботокс", "уход для волос", P.botox[L]);
+      if (mask) add("Маска по волосам", "уход для волос", P.mask[L]);
+    }
+    if (A.tone === "cold") tips.push("Чтобы цвет не уходил в рыжину после мытья, добавляю в формулу пепельный оттенок. Например, постоянной клиентке-шатенке беру Estel 8/1");
+    if (A.tone === "warm") tips.push("Покажите фото оттенка, который нравится: «тёплый» каждый представляет по-своему");
+    if (A.tone === "natural") tips.push("Расскажите, какой у вас натуральный цвет и когда красились в последний раз: от этого зависит, как ляжет краска");
+    if (A.tone === "help") tips.push("Подберём оттенок вместе по фото: пришлите в бот, как сейчас и пару фото, которые нравятся");
+  }
+
+  let lo = items.reduce((s, i) => s + i[2][0], 0), hi = items.reduce((s, i) => s + i[2][1], 0);
+  const trip = A.place === "mkad" ? 1000 : A.place === "obl" ? 1500 : 0;
+  if (trip) { add("Выезд", A.place === "mkad" ? "Москва в пределах МКАД" : "область до 15 км от МКАД", [trip, trip]); lo += trip; hi += trip; }
+
+  document.getElementById("r-title").textContent = "Ваш образ: " + title.toLowerCase();
+  document.getElementById("r-list").innerHTML = items.map(([n, s, p]) =>
+    `<div class="svc"><span>${n}<small>${s}</small></span><span class="p">${rng(p)}</span></div>`).join("");
+  document.getElementById("r-total").textContent = rng([lo, hi]);
+  let note = "Волосы: " + LEN[L] + ". Время: " + time + ". Где две цифры, итог зависит от густоты волос и сложности работы, точную цену называю до начала";
+  if (trip && lo < 5000) note += ". Минимальный заказ при выезде 5 000 ₽";
+  document.getElementById("r-note").textContent = note;
+  if (A.place === "home") tips.push("Рядом бесплатная парковка, перед въездом позвоните мне. Кофе или чай входит в визит ☕");
+  else tips.push("Для выезда подготовьте стул, свет и розетку");
+  document.getElementById("r-tips").innerHTML = tips.map(t => `<li>${t}</li>`).join("");
+
+  const tone = {warm:"теплее", cold:"холоднее, без рыжины", natural:"как мой натуральный", help:"не знаю, подскажите"}[A.tone];
+  const extra = [cut && A.goal !== "cut" ? "стрижка" : "", mask ? "маска" : "", botox ? "холодный ботокс" : ""].filter(Boolean);
+  const where = {home:"у вас", mkad:"выезд ко мне, Москва", obl:"выезд ко мне, область"}[A.place];
+  const msg = "Здравствуйте! Подобрала образ на сайте\n" +
+    "Хочу: " + ask + (extra.length ? " + " + extra.join(", ") : "") + "\n" +
+    "Волосы: " + LEN[L] + (tone ? "\nОттенок: " + tone : "") + "\n" +
+    "Где: " + where + "\n" +
+    "Ориентир: " + rng([lo, hi]);
+  document.getElementById("r-msg").textContent = msg;
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").classList.add("on");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+document.getElementById("copy").onclick = async () => {
+  const t = document.getElementById("r-msg").textContent;
+  try { await navigator.clipboard.writeText(t); document.getElementById("ok").textContent = "Скопировано. Откройте бота и вставьте сообщение"; }
+  catch (e) { document.getElementById("ok").textContent = "Не получилось скопировать, выделите текст пальцем и скопируйте"; }
+};
+document.getElementById("again").onclick = () => {
+  for (const k in A) delete A[k]; cur = 0;
+  document.querySelectorAll(".opt").forEach(o => o.classList.remove("sel"));
+  document.getElementById("result").classList.remove("on");
+  document.getElementById("quiz").style.display = "";
+  document.getElementById("ok").textContent = ""; show();
+};
+show();
+</script>
+</body>
+</html>
