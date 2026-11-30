@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Екатерина · стилист-визажист · Москва, на дому и с выездом</title>
+<meta name="description" content="Окрашивание, стрижки, укладки и макияж. 24 года в профессии, косметика Estel. Москва, принимаю на дому и выезжаю до 15 км. Запись в Telegram">
+<meta property="og:title" content="Екатерина · стилист-визажист">
+<meta property="og:description" content="Окрашивание, стрижки, укладки и макияж в Москве. На дому и с выездом. Запись в Telegram">
+<meta property="og:image" content="img/ekaterina.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/ekaterina.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1; --card:#fffdfa; --ink:#2a211c; --soft:#6f625a; --line:#eadfd5;
+  --brown:#5e3b2c; --rose:#b8786b; --rose-soft:#f3e4de;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--brown)}
+h2{font-size:clamp(32px,6vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);max-width:640px;margin-bottom:32px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:10px}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--brown);color:#fff;text-decoration:none;
+  font-weight:600;padding:16px 26px;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{background:#4a2e22;transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.btn-ghost:hover{background:var(--rose-soft)}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--brown);text-decoration:none}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--brown)}
+.top .btn{padding:9px 18px;font-size:14px}
+@media(max-width:760px){.top nav{display:none}}
+
+/* первый экран */
+.hero{padding:48px 0 64px;border:0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(48px,9vw,78px);margin-bottom:6px}
+.hero .role{font-family:var(--serif);font-size:clamp(24px,4vw,32px);color:var(--rose);margin-bottom:22px}
+.hero p{color:var(--soft);font-size:17px;max-width:480px;margin-bottom:26px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.hero-photo{position:relative}
+.hero-photo img{border-radius:200px 200px 24px 24px;aspect-ratio:4/5;object-fit:cover;width:100%;filter:sepia(.15)}
+.hero-photo .badge{position:absolute;left:-18px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 10px 30px rgba(94,59,44,.12)}
+.badge b{display:block;font-family:var(--serif);font-size:34px;color:var(--brown);line-height:1}
+.badge small{color:var(--soft);font-size:13px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero-photo{order:-1;max-width:340px;margin:0 auto}
+  .hero-photo .badge{left:0}
+}
+
+/* обо мне */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin-bottom:14px}
+.diplomas{list-style:none;display:grid;gap:12px}
+.diplomas li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.diplomas b{display:block;color:var(--brown)}
+.diplomas span{color:var(--soft);font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* услуги */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.svc h3{font-family:var(--serif);font-size:26px;color:var(--brown);font-weight:600;margin-bottom:6px}
+.svc p{color:var(--soft);font-size:15px;margin-bottom:12px}
+.svc .from{font-weight:700}
+
+/* работы */
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.reel{position:relative;border-radius:16px;overflow:hidden;background:#ddd}
+.reel img{width:100%;aspect-ratio:600/682;object-fit:cover}
+.reel span{position:absolute;inset:auto 0 0 0;padding:28px 12px 12px;color:#fff;font-size:14px;font-weight:600;line-height:1.3;
+  background:linear-gradient(transparent,rgba(30,20,15,.78))}
+@media(max-width:900px){.reels{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.reels{grid-template-columns:repeat(2,1fr)}}
+.more{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:40px 0 12px;max-width:620px}
+.pair figure{position:relative}
+.pair img{border-radius:16px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.pair figcaption{position:absolute;top:12px;left:12px;background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.pair-note{color:var(--soft);font-size:15px;margin-bottom:40px}
+.gallery{columns:4 220px;column-gap:12px}
+.gallery img{width:100%;border-radius:14px;margin-bottom:12px;break-inside:avoid}
+
+/* цены */
+.prices{display:grid;gap:10px;max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;
+  font-family:var(--serif);font-size:24px;font-weight:600;color:var(--brown)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-size:24px;color:var(--rose);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+.note{color:var(--soft);font-size:14px;margin:-6px 0 14px}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:15px}
+td,th{padding:9px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px;border-top:0}
+td.p,th.p{text-align:right;white-space:nowrap;padding-left:12px}
+td small{display:block;color:var(--soft);font-size:13px}
+.star{color:var(--soft);font-size:14px;max-width:760px;margin-top:14px}
+
+/* визит */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step h3{font-family:var(--serif);font-size:26px;color:var(--brown);margin-bottom:10px;font-weight:600}
+.step ul{list-style:none;display:grid;gap:8px}
+.step li{padding-left:22px;position:relative}
+.step li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.times{margin-top:14px;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* отзывы */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+blockquote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;font-size:16px}
+blockquote::before{content:"“";display:block;font-family:var(--serif);font-size:56px;line-height:.6;color:var(--rose);margin-bottom:6px}
+blockquote cite{display:block;margin-top:12px;font-style:normal;color:var(--soft);font-size:13px}
+
+/* финал */
+.final{background:var(--brown);color:#fff;border:0;text-align:center}
+.final h2{color:#fff}
+.final p{color:#ead8cf;max-width:560px;margin:0 auto 26px}
+.final .btn{background:#fff;color:var(--brown)}
+.final .btn:hover{background:var(--rose-soft)}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:28px;font-size:15px}
+.socials a{color:#ead8cf}
+footer{background:var(--brown);color:#c9b2a6;text-align:center;font-size:13px;padding:0 0 28px}
+
+section[id]{scroll-margin-top:60px}
+@media(max-width:560px){
+  table{font-size:13.5px}
+  td.p,th.p{white-space:normal;padding-left:8px}
+  details{padding:0 14px}
+}
+
+/* кнопка записи на телефоне */
+.float{display:none}
+@media(max-width:760px){
+  .float{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:6;justify-content:center;box-shadow:0 10px 30px rgba(42,33,28,.25)}
+  body{padding-bottom:84px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Екатерина</a>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#works">Работы</a>
+      <a href="#prices">Цены</a>
+      <a href="#visit">Как проходит визит</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <a class="btn" href="https://t.me/Ekaterina_stylist_vizagiste_bot">Записаться</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Москва · на дому и с выездом</div>
+      <h1>Екатерина</h1>
+      <div class="role">стилист-визажист</div>
+      <p>Окрашивание, стрижки, укладки и макияж. Подбираю образ под ваши пожелания и исправляю неудачное окрашивание после других мастеров</p>
+      <div class="facts">
+        <span>24 года в профессии</span>
+        <span>Косметика Estel</span>
+        <span>Выезд до 15 км от МКАД</span>
+        <span>Кофе или чай в визите</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="https://t.me/Ekaterina_stylist_vizagiste_bot">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6 9.4 20c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1L24 3.5c.4-1.5-.6-2.2-1.6-1.8L1.2 10c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.6c.6-.4 1.1-.2.7.2z"/></svg>
+          Записаться в Telegram
+        </a>
+        <a class="btn btn-ghost" href="#prices">Посмотреть цены</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/ekaterina.jpg" alt="Екатерина, стилист-визажист" width="700" height="700">
+      <div class="badge"><b>24 года</b><small>создаю образы</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="kicker">Обо мне</div>
+      <h2>Вижу, как преобразить и что исправить</h2>
+      <p>Я стилист-визажист. Принимаю клиентов на дому и выезжаю к клиентам по Москве и области, не дальше 15 километров</p>
+      <p>Умею создать нужный образ исходя из ваших пожеланий и актуальных трендов. Часто ко мне приходят после неудачного похода в салон: сделали не тот цвет, стрижка не та, что хотелось. Я вижу, что сделать в такой ситуации и как исправить, и клиентки уходят довольными</p>
+    </div>
+    <ul class="diplomas">
+      <li><b>Московский художественно-педагогический колледж технологий и дизайна</b><span>2 года обучения, 2 диплома</span></li>
+      <li><b>Парикмахер-универсал, 4 разряд</b><span>диплом колледжа</span></li>
+      <li><b>Парикмахерское искусство, 5 разряд</b><span>диплом колледжа</span></li>
+      <li><b>Повышение квалификации визажистов</b><span>программа профессиональной подготовки, тот же колледж</span></li>
+      <li><b>Французский диплом</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="kicker">Услуги</div>
+    <h2>Чем могу помочь</h2>
+    <p class="lead">Работаю на профессиональной косметике Estel. Точную цену называю до начала работы</p>
+    <div class="services">
+      <div class="svc"><h3>Окрашивание</h3><p>В один тон, окрашивание корней, колорирование, камуфляж, мужское окрашивание</p><div class="from">от 2 500 ₽</div></div>
+      <div class="svc"><h3>Работа с цветом</h3><p>Мелирование, тонирование, смывка цвета, исправление неудачного окрашивания</p><div class="from">от 2 000 ₽</div></div>
+      <div class="svc"><h3>Стрижки</h3><p>Женские, мужские и детские от 1 года. Сушка по форме входит в стрижку</p><div class="from">от 800 ₽</div></div>
+      <div class="svc"><h3>Укладки и причёски</h3><p>Укладка, вечерняя причёска, плетение кос</p><div class="from">от 1 500 ₽</div></div>
+      <div class="svc"><h3>Макияж</h3><p>Дневной и вечерний, а также готовый образ «макияж и причёска»</p><div class="from">от 3 000 ₽</div></div>
+      <div class="svc"><h3>Уход для волос</h3><p>Маска, холодный ботокс, комбо «уход, окрашивание, стрижка»</p><div class="from">от 1 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="kicker">Работы</div>
+    <h2>Было и стало</h2>
+    <p class="lead">Кадры из роликов о моих работах. В роликах весь путь: как было, процесс и готовый результат</p>
+    <div class="reels">
+      <div class="reel"><img src="img/rolik-01.jpg" alt="" loading="lazy"><span>Колорирование, свой цвет шатенки</span></div>
+      <div class="reel"><img src="img/rolik-02.jpg" alt="" loading="lazy"><span>Частое мелирование и тонирование</span></div>
+      <div class="reel"><img src="img/rolik-03.jpg" alt="" loading="lazy"><span>Вечерний образ: причёска и макияж</span></div>
+      <div class="reel"><img src="img/rolik-04.jpg" alt="" loading="lazy"><span>Убрали медь, ближе к блонду</span></div>
+      <div class="reel"><img src="img/rolik-05.jpg" alt="" loading="lazy"><span>Тонирование, локоны и макияж</span></div>
+      <div class="reel"><img src="img/rolik-06.jpg" alt="" loading="lazy"><span>Стрижка для мальчика</span></div>
+      <div class="reel"><img src="img/rolik-07.jpg" alt="" loading="lazy"><span>Мужская стрижка</span></div>
+      <div class="reel"><img src="img/rolik-08.jpg" alt="" loading="lazy"><span>Мужская стрижка</span></div>
+      <div class="reel"><img src="img/rolik-09.jpg" alt="" loading="lazy"><span>Мелирование и тонирование</span></div>
+      <div class="reel"><img src="img/rolik-10.jpg" alt="" loading="lazy"><span>Окрашивание корней и каре</span></div>
+    </div>
+    <div class="more">
+      <a class="btn btn-ghost" href="https://vk.ru/clips/ekaterinka_stylist">Смотреть ролики в VK</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/ekaterinka_stylist/reels/">Ролики в Instagram</a>
+      <a class="btn btn-ghost" href="https://t.me/Ekaterina_Stylist_vizagiste">Telegram-канал</a>
+    </div>
+
+    <div class="pair">
+      <figure><img src="img/medj-bylo.jpg" alt="Волосы с рыжиной до работы" loading="lazy"><figcaption>Было</figcaption></figure>
+      <figure><img src="img/medj-stalo.jpg" alt="Ровный светлый цвет после работы" loading="lazy"><figcaption>Стало</figcaption></figure>
+    </div>
+    <p class="pair-note">Клиентка красилась сама, волосы ушли в медь. Убрали рыжину и сделали ближе к блонду</p>
+
+    <div class="gallery">
+      <img src="img/pixie-1.jpg" alt="Короткая женская стрижка" loading="lazy">
+      <img src="img/makiyazh-2.jpg" alt="Вечерний макияж" loading="lazy">
+      <img src="img/pricheska-2.jpg" alt="Вечерняя причёска" loading="lazy">
+      <img src="img/blond-ukladka.jpg" alt="Блонд и укладка" loading="lazy">
+      <img src="img/kosa-korona.jpg" alt="Коса короной" loading="lazy">
+      <img src="img/pixie-2.jpg" alt="Короткая стрижка, профиль" loading="lazy">
+      <img src="img/kosa.jpg" alt="Плетение косы" loading="lazy">
+      <img src="img/makiyazh-1.jpg" alt="Макияж" loading="lazy">
+      <img src="img/pricheska-3.jpg" alt="Причёска с плетением" loading="lazy">
+      <img src="img/pricheska-1.jpg" alt="Причёска с локонами" loading="lazy">
+      <img src="img/pixie-3.jpg" alt="Короткая стрижка, затылок" loading="lazy">
+      <img src="img/pricheska-4.jpg" alt="Вечерняя причёска с локонами" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="kicker">Цены</div>
+    <h2>Прайс</h2>
+    <p class="lead">Материалы Estel входят в цену. Нажмите на раздел, чтобы открыть</p>
+    <div class="prices">
+      <details open>
+        <summary>Окрашивание</summary>
+        <table>
+          <tr><td>Короткие волосы</td><td class="p">3 500 ₽</td></tr>
+          <tr><td>Средние волосы</td><td class="p">5 500 ₽</td></tr>
+          <tr><td>Длинные волосы</td><td class="p">9 000 ₽</td></tr>
+          <tr><td>Окрашивание корней</td><td class="p">2 500–3 500 ₽*</td></tr>
+          <tr><td>Мужское окрашивание</td><td class="p">2 000–3 000 ₽*</td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Работа с цветом</summary>
+        <p class="note">Цена зависит от длины и густоты волос</p>
+        <table>
+          <tr><td>Мелирование</td><td class="p">3 000–10 000 ₽*</td></tr>
+          <tr><td>Тонирование</td><td class="p">2 500–7 500 ₽*</td></tr>
+          <tr><td>Смывка цвета</td><td class="p">2 000–7 000 ₽*</td></tr>
+          <tr><td>Колорирование, короткие</td><td class="p">3 500 ₽</td></tr>
+          <tr><td>Колорирование, средние</td><td class="p">5 500 ₽</td></tr>
+          <tr><td>Колорирование, длинные</td><td class="p">10 000 ₽</td></tr>
+          <tr><td>Камуфляж женский, короткие</td><td class="p">2 500 ₽</td></tr>
+          <tr><td>Камуфляж женский, средние</td><td class="p">3 500 ₽</td></tr>
+          <tr><td>Камуфляж женский, длинные</td><td class="p">4 500–6 000 ₽*</td></tr>
+          <tr><td>Камуфляж мужской</td><td class="p">1 500–3 000 ₽*</td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Стрижки</summary>
+        <p class="note">Сушка по форме входит в стрижку</p>
+        <table>
+          <tr><td>Женская, короткие волосы</td><td class="p">2 500 ₽</td></tr>
+          <tr><td>Женская, средние волосы</td><td class="p">3 000 ₽</td></tr>
+          <tr><td>Женская, длинные волосы</td><td class="p">3 500 ₽</td></tr>
+          <tr><td>Мужская</td><td class="p">1 500 ₽</td></tr>
+          <tr><td>Детская для мальчиков<small>от 1 года до 12 лет</small></td><td class="p">800–1 500 ₽</td></tr>
+          <tr><td>Детская для девочек<small>от 1 года до 12 лет</small></td><td class="p">1 000–3 000 ₽</td></tr>
+          <tr><td>Плетение кос<small>зависит от сложности и длины волос</small></td><td class="p">1 500–4 000 ₽</td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Укладки, причёски и макияж</summary>
+        <table>
+          <tr><td>Укладка, короткие</td><td class="p">1 500 ₽</td></tr>
+          <tr><td>Укладка, средние</td><td class="p">2 000 ₽</td></tr>
+          <tr><td>Укладка, длинные</td><td class="p">3 000–5 000 ₽*</td></tr>
+          <tr><td>Вечерняя причёска</td><td class="p">3 000–7 000 ₽*</td></tr>
+          <tr><td>Дневной макияж</td><td class="p">3 000 ₽</td></tr>
+          <tr><td>Вечерний макияж</td><td class="p">4 500 ₽</td></tr>
+          <tr><td>Лёгкий образ<small>дневной макияж и укладка</small></td><td class="p">4 500 ₽</td></tr>
+          <tr><td>Вечер с локонами<small>вечерний макияж и укладка</small></td><td class="p">6 000 ₽</td></tr>
+          <tr><td>Вечерний образ<small>вечерний макияж и вечерняя причёска</small></td><td class="p">7 000 ₽</td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Уход для волос</summary>
+        <table>
+          <tr><th></th><th class="p">Короткие</th><th class="p">Средние</th><th class="p">Длинные</th></tr>
+          <tr><td>Маска по волосам</td><td class="p">1 000 ₽</td><td class="p">1 500 ₽</td><td class="p">2 000 ₽</td></tr>
+          <tr><td>Холодный ботокс</td><td class="p">2 500 ₽</td><td class="p">3 500–4 500 ₽*</td><td class="p">4 500–5 500 ₽*</td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Комбо: выгоднее, чем по отдельности</summary>
+        <p class="note">Лёгкая сушка по форме входит в каждое комбо</p>
+        <table>
+          <tr><th></th><th class="p">Короткие</th><th class="p">Средние</th><th class="p">Длинные</th></tr>
+          <tr><td>Цвет и форма<small>окрашивание, стрижка</small></td><td class="p">5 500 ₽</td><td class="p">7 500–8 000 ₽</td><td class="p">11 000–12 000 ₽</td></tr>
+          <tr><td>Полный уход с маской<small>маска, окрашивание, стрижка</small></td><td class="p">6 000 ₽</td><td class="p">7 000–8 500 ₽</td><td class="p">11 000–13 500 ₽</td></tr>
+          <tr><td>Полный уход с ботоксом<small>холодный ботокс, окрашивание, стрижка</small></td><td class="p">7 000 ₽</td><td class="p">8 000–10 000 ₽</td><td class="p">14 000–15 000 ₽</td></tr>
+          <tr><td>Уход и стрижка с маской<small>маска, стрижка</small></td><td class="p">2 500 ₽</td><td class="p">3 500 ₽</td><td class="p">4 500 ₽</td></tr>
+          <tr><td>Уход и стрижка с ботоксом<small>холодный ботокс, стрижка</small></td><td class="p">3 500 ₽</td><td class="p">5 000 ₽</td><td class="p">6 000 ₽</td></tr>
+        </table>
+      </details>
+      <details>
+        <summary>Выезд на дом</summary>
+        <table>
+          <tr><td>Москва в пределах МКАД</td><td class="p">+1 000 ₽</td></tr>
+          <tr><td>Область до 15 км от МКАД</td><td class="p">+1 500 ₽</td></tr>
+          <tr><td>Минимальный заказ при выезде</td><td class="p">5 000 ₽</td></tr>
+        </table>
+      </details>
+    </div>
+    <p class="star">* Где стоят две цифры, итог зависит от густоты волос и сложности работы: на густые волосы уходит больше средства и времени. Точную цену называю до начала работы</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="kicker">Как проходит визит</div>
+    <h2>У меня дома или у вас</h2>
+    <p class="lead">Запись через Telegram-бота: выбираете услугу, день и свободное время, я подтверждаю запись и накануне присылаю напоминание</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Ко мне домой</h3>
+        <ul>
+          <li>Москва, рядом с метро Бульвар Рокоссовского. Точный адрес пришлю после записи</li>
+          <li>Рядом бесплатная парковка</li>
+          <li>Кофе или чай входит в визит</li>
+          <li>Если планы поменяются, просто напишите в бот</li>
+        </ul>
+      </div>
+      <div class="step">
+        <h3>Выезд к вам</h3>
+        <ul>
+          <li>По Москве +1 000 ₽, в область до 15 км от МКАД +1 500 ₽</li>
+          <li>Минимальный заказ при выезде 5 000 ₽</li>
+          <li>Подготовьте стул, свет и розетку</li>
+        </ul>
+      </div>
+    </div>
+    <p class="times">Сколько длится: женская стрижка 40-50 минут, мужская 30-40 минут, окрашивание 1,5-3 часа, мелирование 1,5-3 часа, тонирование 20-30 минут, укладка 20-40 минут, макияж 1-1,5 часа. Время зависит от длины и густоты волос</p>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="kicker">Отзывы</div>
+    <h2>Что говорят клиентки</h2>
+    <p class="lead">Комментарии под моими работами, без правок</p>
+    <div class="reviews">
+      <blockquote>Катя! Спасибо большое! Как всегда профессиональная работа! 🔥🔥🔥 Каждая твоя работа это отличное настроение!!!👏👏👏👏<cite>Instagram, под роликом «Колорирование»</cite></blockquote>
+      <blockquote>Отличное окрашивание! Очень понравился результат ❤️ исходник и правда был сложный, но профессионализм победил этот артхаус🙏🏻💪🏻<cite>Instagram</cite></blockquote>
+      <blockquote>Огромное спасибо за такую красоту❤️<cite>Instagram, под роликом «Частое мелирование»</cite></blockquote>
+      <blockquote>Отличная работа! Огромное спасибо Екатерине❤️<cite>Ирина, Telegram</cite></blockquote>
+      <blockquote>Очень красивая и профессиональная работа!<cite>Instagram</cite></blockquote>
+      <blockquote>Классно получилось<cite>VK, под клипом «Колорирование»</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Записаться</h2>
+    <p>Напишите боту в Telegram: он покажет свободные дни и время и ответит на вопросы. Накануне визита пришлёт напоминание</p>
+    <a class="btn" href="https://t.me/Ekaterina_stylist_vizagiste_bot">Записаться в Telegram</a>
+    <div class="socials">
+      <a href="https://t.me/Ekaterina_Stylist_vizagiste">Telegram-канал</a>
+      <a href="https://vk.ru/ekaterinka_stylist">ВКонтакте</a>
+      <a href="https://www.instagram.com/ekaterinka_stylist/">Instagram</a>
+    </div>
+  </div>
+</section>
+<footer>Екатерина · стилист-визажист · Москва</footer>
+
+<a class="btn float" href="https://t.me/Ekaterina_stylist_vizagiste_bot">Записаться в Telegram</a>
+</body>
+</html>
