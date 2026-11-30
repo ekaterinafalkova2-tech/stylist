@@ -323,6 +323,7 @@ function result(){
   document.getElementById("r-total").textContent = rng([lo, hi]);
   let note = "Волосы: " + LEN[L] + ". Время: " + time + ". Где две цифры, итог зависит от густоты волос и сложности работы, точную цену называю до начала";
   if (trip && lo < 5000) note += ". Минимальный заказ при выезде 5 000 ₽";
+  if (trip) note += ". При выезде аванс 2 000 ₽, он входит в стоимость";
   document.getElementById("r-note").textContent = note;
   if (A.place === "home") tips.push("Рядом бесплатная парковка, перед въездом позвоните мне. Кофе или чай входит в визит ☕");
   else tips.push("Для выезда подготовьте стул, свет и розетку");
