@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор образа по вашему фото · Екатерина, стилист-визажист</title>
+<meta name="description" content="Покажу на вашем фото варианты стрижки, цвета волос, макияжа и полного образа. 1000 ₽, засчитываю в услугу">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--bg:#faf6f1;--card:#fffdfa;--ink:#2a211c;--soft:#6f625a;--line:#eadfd5;--brown:#5e3b2c;--rose:#b8786b;--rose-soft:#f3e4de;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 40px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:600;color:var(--brown);font-size:clamp(34px,9vw,46px);line-height:1.05;margin-bottom:14px}
+.who{color:var(--soft);font-size:16px;margin-bottom:22px}
+.inside{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px;margin-bottom:22px}
+.inside h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:10px}
+.inside li{list-style:none;position:relative;padding:0 0 12px 30px}
+.inside li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--rose-soft);color:var(--brown);
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.price b{font-family:var(--serif);font-size:44px;color:var(--brown);line-height:1}
+.price span{color:var(--soft);font-size:14px}
+.buy{display:block;width:100%;text-align:center;background:var(--brown);color:#fff;text-decoration:none;font-weight:700;font-size:19px;
+  padding:19px 20px;border-radius:999px;box-shadow:0 10px 24px rgba(94,59,44,.22);margin-bottom:30px}
+.faq{display:grid;gap:10px}
+.faq div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.faq b{display:block;color:var(--brown);margin-bottom:4px}
+.faq p{color:var(--soft);font-size:15px}
+.todo{border:1.5px dashed var(--rose)!important;background:#fff7f4!important}
+.todo p{color:var(--rose)}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:26px}
+.price b{white-space:nowrap}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.ex figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ex img{display:block;width:100%;height:auto}
+.ex figcaption{font-size:13px;color:var(--soft);padding:6px 10px;text-align:center}
+.note{font-size:13px;color:var(--soft);margin-bottom:22px}
+.steps{counter-reset:s;margin-bottom:24px}
+.steps li{list-style:none;position:relative;padding:0 0 12px 34px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;
+  background:var(--brown);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps h2,.exh{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:10px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p style="margin-bottom:14px"><a href="./" style="color:var(--rose)">← На главную</a></p>
+  <div class="kicker">Екатерина, стилист-визажист</div>
+  <h1>Подбор образа по вашему фото</h1>
+  <p class="who">Для тех, кто хочет сменить стрижку или цвет и боится пожалеть. Сначала посмотрите варианты на своём лице, потом идите к мастеру</p>
+
+  <section class="inside">
+    <h2>Что вы получите</h2>
+    <ul>
+      <li>4 варианта стрижки на вашем фото</li>
+      <li>4 варианта цвета волос</li>
+      <li>4 варианта макияжа: дневной, вечерний, праздничный</li>
+      <li>4 полных образа: стрижка, цвет и макияж вместе</li>
+    </ul>
+  </section>
+
+  <div class="exh">Так это выглядит, на моём фото</div>
+  <div class="ex">
+    <figure><img src="img/obraz-foto-pricheski.jpg" alt="4 варианта стрижки" loading="lazy"><figcaption>Стрижка</figcaption></figure>
+    <figure><img src="img/obraz-foto-cvet.jpg" alt="4 варианта цвета волос" loading="lazy"><figcaption>Цвет волос</figcaption></figure>
+    <figure><img src="img/obraz-foto-makiyazh.jpg" alt="4 варианта макияжа" loading="lazy"><figcaption>Макияж</figcaption></figure>
+    <figure><img src="img/obraz-foto-obrazy.jpg" alt="4 полных образа" loading="lazy"><figcaption>Полный образ</figcaption></figure>
+  </div>
+  <p class="note">Варианты делаю с помощью нейросети. Это примерка, чтобы выбрать до визита, а не обещание результата точь-в-точь</p>
+
+  <div class="exh">Как заказать</div>
+  <ol class="steps">
+    <li>Напишите слово ОБРАЗ в мой Telegram-бот</li>
+    <li>Пришлите фото: лицо и волосы при дневном свете, без фильтров</li>
+    <li>Я напишу, как оплатить, и пришлю варианты</li>
+    <li>Выберите образ и запишитесь: 1000 ₽ засчитаю в услугу</li>
+  </ol>
+
+  <div class="price"><b>1000 ₽</b><span>засчитываю в стоимость услуги, если потом придёте ко мне</span></div>
+  <a class="buy" href="https://t.me/Ekaterina_stylist_vizagiste_bot">Написать ОБРАЗ в бот</a>
+
+  <section class="faq">
+    <div><b>Получится точно как на картинке?</b><p>Картинка показывает направление: форму, оттенок, настроение. На ваших волосах результат зависит от их истории и густоты</p></div>
+    <div><b>Что будет с моим фото?</b><p>Обработаю его в нейросети только для вашего подбора</p></div>
+  </section>
+  <footer>Екатерина · стилист-визажист · Москва · Бульвар Рокоссовского</footer>
+</main>
+</body>
+</html>
