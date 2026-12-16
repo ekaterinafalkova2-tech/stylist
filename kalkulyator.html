@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сколько будет стоить - Екатерина, стилист-визажист</title>
+<style>
+  :root { --gold:#b8892e; --dark:#2a2119; --pink:#af2f69; --bg:#faf7f2; --line:#e8dfd2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--dark); }
+  .wrap { max-width:480px; margin:0 auto; padding:20px 16px 140px; }
+  h1 { font-size:24px; margin:4px 0 4px; }
+  .sub { color:#7a6d5e; font-size:14px; margin:0 0 18px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--gold); margin:22px 0 8px; }
+  .seg { display:flex; gap:8px; }
+  .seg label { flex:1; }
+  .seg input { display:none; }
+  .seg span { display:block; text-align:center; padding:12px 6px; border:1.5px solid var(--line); border-radius:12px; background:#fff; font-size:15px; line-height:1.2; }
+  .seg span small { display:block; color:#8b7f70; font-size:12px; margin-top:3px; }
+  .seg input:checked + span { border-color:var(--gold); background:#fff6e4; font-weight:600; }
+  .item { display:flex; align-items:center; gap:12px; padding:12px 14px; background:#fff; border:1.5px solid var(--line); border-radius:12px; margin-bottom:8px; }
+  .item input { width:22px; height:22px; accent-color:var(--gold); flex:none; }
+  .item .n { flex:1; font-size:15px; }
+  .item .p { color:#7a6d5e; font-size:14px; white-space:nowrap; }
+  .item.on { border-color:var(--gold); }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--dark); color:#fff; padding:14px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .bar .in { max-width:480px; margin:0 auto; }
+  .sum { font-size:26px; font-weight:700; color:#ffd678; }
+  .note { font-size:13px; color:#d9cfc2; margin-top:4px; min-height:16px; }
+  .combo { font-size:13px; color:#ffd678; margin-top:4px; }
+  .btn { display:block; margin-top:10px; text-align:center; background:var(--pink); color:#fff; text-decoration:none; font-weight:600; padding:13px; border-radius:12px; font-size:16px; }
+  .foot { font-size:13px; color:#7a6d5e; margin-top:22px; line-height:1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="sub"><a href="./" style="color:#b8892e">← На главную</a></p>
+  <h1>Сколько будет стоить</h1>
+  <p class="sub">Екатерина, стилист-визажист · косметика Estel · Москва, на дому и с выездом</p>
+
+  <h2>Длина волос</h2>
+  <div class="seg" id="len">
+    <label><input type="radio" name="len" value="0"><span>Короткие<small>до 30 см</small></span></label>
+    <label><input type="radio" name="len" value="1" checked><span>Средние<small>30-45 см</small></span></label>
+    <label><input type="radio" name="len" value="2"><span>Длинные<small>45-60 см</small></span></label>
+  </div>
+
+  <h2>Цвет</h2>
+  <div id="g-color"></div>
+  <h2>Стрижка и укладка</h2>
+  <div id="g-cut"></div>
+  <h2>Уход</h2>
+  <div id="g-care"></div>
+  <h2>Макияж</h2>
+  <div id="g-make"></div>
+
+  <h2>Где</h2>
+  <div class="seg" id="place">
+    <label><input type="radio" name="place" value="home" checked><span>У меня<small>Бульвар Рокоссовского</small></span></label>
+    <label><input type="radio" name="place" value="mkad"><span>Выезд<small>в пределах МКАД</small></span></label>
+    <label><input type="radio" name="place" value="obl"><span>Выезд<small>область до 15 км</small></span></label>
+  </div>
+
+  <p class="foot">Цены из прайса Екатерины. Где две цифры, итог зависит от густоты и сложности: на густые волосы уходит больше средства и времени. Волосы длиннее 60 см и точную цену Екатерина называет до начала работы</p>
+</div>
+
+<div class="bar"><div class="in">
+  <div class="sum" id="sum">Выберите услуги</div>
+  <div class="combo" id="combo"></div>
+  <div class="note" id="note"></div>
+  <a class="btn" href="https://t.me/Ekaterina_stylist_vizagiste_bot" target="_blank" rel="noopener">Записаться в боте</a>
+</div></div>
+
+<script>
+// Цены: прайс №3 от 27.11.2026 (.business/products/prais-dlya-klientov.md). [мин, макс] для короткие / средние / длинные
+const S = {
+  okr:   {g:"color", n:"Окрашивание",          p:[[3500,3500],[5500,5500],[9000,9000]]},
+  korni: {g:"color", n:"Окрашивание корней",   p:[[2500,3500],[2500,3500],[2500,3500]]},
+  kolor: {g:"color", n:"Колорирование",        p:[[3500,3500],[5500,5500],[10000,10000]]},
+  mel:   {g:"color", n:"Мелирование",          p:[[3000,10000],[3000,10000],[3000,10000]]},
+  ton:   {g:"color", n:"Тонирование",          p:[[2500,7500],[2500,7500],[2500,7500]]},
+  kam:   {g:"color", n:"Камуфляж",             p:[[2500,2500],[3500,3500],[4500,6000]]},
+  smyv:  {g:"color", n:"Смывка цвета",         p:[[2000,7000],[2000,7000],[2000,7000]]},
+  strig: {g:"cut",   n:"Стрижка женская",      p:[[2500,2500],[3000,3000],[3500,3500]]},
+  ukl:   {g:"cut",   n:"Укладка",              p:[[1500,1500],[2000,2000],[3000,5000]]},
+  vech:  {g:"cut",   n:"Вечерняя причёска",    p:[[3000,7000],[3000,7000],[3000,7000]]},
+  mask:  {g:"care",  n:"Маска по волосам",     p:[[1000,1000],[1500,1500],[2000,2000]]},
+  botox: {g:"care",  n:"Холодный ботокс",      p:[[2500,2500],[3500,4500],[4500,5500]]},
+  mday:  {g:"make",  n:"Дневной макияж",       p:[[3000,3000],[3000,3000],[3000,3000]]},
+  meve:  {g:"make",  n:"Вечерний макияж",      p:[[4500,4500],[4500,4500],[4500,4500]]}
+};
+// Комбо из прайса: что входит и цена по длине. Сначала самые полные
+const C = [
+  {n:"Полный уход с ботоксом", k:["botox","okr","strig"], p:[[7000,7000],[8000,10000],[14000,15000]]},
+  {n:"Полный уход с маской",   k:["mask","okr","strig"],  p:[[6000,6000],[7000,8500],[11000,13500]]},
+  {n:"Цвет и форма",           k:["okr","strig"],         p:[[5500,5500],[7500,8000],[11000,12000]]},
+  {n:"Уход и стрижка с ботоксом", k:["botox","strig"],    p:[[3500,3500],[5000,5000],[6000,6000]]},
+  {n:"Уход и стрижка с маской",   k:["mask","strig"],     p:[[2500,2500],[3500,3500],[4500,4500]]},
+  {n:"Вечерний образ",         k:["meve","vech"],         p:[[7000,7000],[7000,7000],[7000,7000]]},
+  {n:"Вечер с локонами",       k:["meve","ukl"],          p:[[6000,6000],[6000,6000],[6000,6000]]},
+  {n:"Лёгкий образ",           k:["mday","ukl"],          p:[[4500,4500],[4500,4500],[4500,4500]]}
+];
+const PLACE = {home:0, mkad:1000, obl:1500}, MIN_VISIT = 5000;
+const rub = v => v.toLocaleString("ru-RU") + " ₽";
+const range = (a,b) => a===b ? rub(a) : a.toLocaleString("ru-RU") + "–" + rub(b);
+
+for (const [id, s] of Object.entries(S)) {
+  const el = document.createElement("label");
+  el.className = "item";
+  el.innerHTML = `<input type="checkbox" value="${id}"><span class="n">${s.n}</span><span class="p"></span>`;
+  document.getElementById("g-" + s.g).appendChild(el);
+}
+
+function calc() {
+  const L = +document.querySelector("input[name=len]:checked").value;
+  const place = document.querySelector("input[name=place]:checked").value;
+  document.querySelectorAll(".item").forEach(it => {
+    const id = it.querySelector("input").value, [a,b] = S[id].p[L];
+    it.querySelector(".p").textContent = range(a,b);
+    it.classList.toggle("on", it.querySelector("input").checked);
+  });
+  let left = new Set([...document.querySelectorAll(".item input:checked")].map(i => i.value));
+  if (!left.size) { sum.textContent = "Выберите услуги"; combo.textContent = ""; note.textContent = ""; return; }
+  let lo = 0, hi = 0, used = [];
+  for (const c of C) {
+    if (c.k.every(k => left.has(k))) {
+      const sepLo = c.k.reduce((t,k) => t + S[k].p[L][0], 0);
+      if (c.p[L][0] <= sepLo) { lo += c.p[L][0]; hi += c.p[L][1]; used.push(c.n); c.k.forEach(k => left.delete(k)); }
+    }
+  }
+  for (const k of left) { lo += S[k].p[L][0]; hi += S[k].p[L][1]; }
+  let msg = "";
+  if (place !== "home") {
+    if (lo < MIN_VISIT) msg = "Минимальный заказ при выезде " + rub(MIN_VISIT) + ". ";
+    lo = Math.max(lo, MIN_VISIT); hi = Math.max(hi, MIN_VISIT);
+    lo += PLACE[place]; hi += PLACE[place];
+    msg += "Выезд +" + rub(PLACE[place]) + " включён";
+  }
+  sum.textContent = "Итого: " + range(lo, hi);
+  combo.textContent = used.length ? "Посчитано выгоднее, комбо: " + used.join(", ") : "";
+  note.textContent = msg;
+}
+const sum = document.getElementById("sum"), combo = document.getElementById("combo"), note = document.getElementById("note");
+document.addEventListener("change", calc);
+calc();
+</script>
+</body>
+</html>
